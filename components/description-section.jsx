@@ -212,7 +212,7 @@ export default function DescriptionSection() {
       {/* TEXT LOOP */}
       <div className="reveal-loop z-10 col-start-1 col-end-4 row-start-3 row-end-4 overflow-hidden pb-24 font-poppins -rotate-0">
         <TextLoop
-          text="alymnf"
+          text="webbutbetter"
           shape="wave"
           speed={40}
           direction="forward"

@@ -1,13 +1,21 @@
+"use client";
+import { useEffect } from "react";
 import Link from "next/link";
 import { FiArrowDownRight } from "react-icons/fi";
 import { handleSmoothScroll } from "../utils/scroll-to.js";
+import { initButtonSound, playButtonSound } from "./button-sound.jsx";
 
 export default function Button2({ href, text, className = "" }) {
+  useEffect(() => {
+    initButtonSound();
+  }, []);
+
   return (
     <Link
       href={href}
+      onPointerEnter={playButtonSound}
+      onPointerLeave={playButtonSound}
       onClick={(e) => {
-        console.log("LINK DIKLIK:", href);
         handleSmoothScroll(e, href);
       }}
       className={`group flex justify-center text-sm lg:text-base items-center gap-4 font-light bg-second3 h-fit px-2 py-2 rounded-full w-fit font-normal ${className}`}
