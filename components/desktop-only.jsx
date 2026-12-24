@@ -82,8 +82,8 @@ export default function DesktopOnly({ children }) {
         <LatarGrid />
         {!desktop && <KartuMelayang otomatis={60} />}
 
-        <div className="relative flex h-full items-center justify-center px-8">
-          <div className="flex max-w-sm flex-col items-center gap-5 bg-second3/80 px-6 py-8 text-center backdrop-blur-sm">
+        <div className="relative flex h-full items-center justify-center px-8 mix-blend-difference">
+          <div className="flex max-w-sm flex-col items-center gap-5 text-center text-second3">
             <h1 className="text-4xl font-extralight leading-tight">
               Dalam <span className="font-aston text-5xl">Pengembangan</span>
             </h1>
@@ -94,7 +94,7 @@ export default function DesktopOnly({ children }) {
             <Button3
               text={disalin ? "Link Tersalin" : "Salin Link"}
               onClick={salin}
-              className="text-primary"
+              className="text-second3"
             />
           </div>
         </div>
