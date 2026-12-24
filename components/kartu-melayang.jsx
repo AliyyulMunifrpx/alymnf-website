@@ -75,7 +75,8 @@ const acak = (n) => {
 };
 const mod = (a, n) => ((a % n) + n) % n;
 
-export default function KartuMelayang() {
+// otomatis = px per detik buat jalan sendiri (0 = cuma ikut scroll)
+export default function KartuMelayang({ otomatis = 0 }) {
   const canvasRef = useRef(null);
 
   useEffect(() => {
@@ -138,7 +139,11 @@ export default function KartuMelayang() {
     gl.uniform1i(u.foto2, 1);
 
     let frame = 0;
-    let halus = window.scrollY * KECEPATAN;
+    const diam = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const laj = diam ? 0 : otomatis;
+    const posisi = () =>
+      (window.scrollY + (performance.now() / 1000) * laj) * KECEPATAN;
+    let halus = posisi();
     let tarik = 0;
     let laju = 0;
 
@@ -197,7 +202,7 @@ export default function KartuMelayang() {
     const gambar = () => {
       frame = 0;
       const rect = canvas.getBoundingClientRect();
-      const target = window.scrollY * KECEPATAN;
+      const target = posisi();
       if (rect.bottom < 0 || rect.top > window.innerHeight) {
         halus = target;
         tarik = laju = 0;
@@ -279,6 +284,7 @@ export default function KartuMelayang() {
       gl.activeTexture(gl.TEXTURE0);
 
       if (
+        laj ||
         Math.abs(target - halus) > 0.3 ||
         Math.abs(tarik) > 0.3 ||
         Math.abs(laju) > 0.3
@@ -300,7 +306,7 @@ export default function KartuMelayang() {
       shader.forEach((s) => gl.deleteShader(s));
       gl.deleteProgram(prog);
     };
-  }, []);
+  }, [otomatis]);
 
   return (
     <canvas
