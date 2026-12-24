@@ -3,11 +3,32 @@
 @import "shadcn/tailwind.css";
 
 @custom-variant dark (&:is(.dark *));
+@font-face {
+  font-family: "Dune";
+  src: url("/fonts/cmu-serif/dune_rise.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
 
+@font-face {
+  font-family: "Porschev";
+  src: url("/fonts/cmu-serif/porschav.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Aston";
+  src: url("/fonts/cmu-serif/aston-script.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
 :root {
   --primary: #000000;
   --second: #bffe04;
-  --second2: #4105f7;
+  --second2: #8e63ac;
   --second3: #ffffff;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
@@ -94,6 +115,9 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+  --font-dune: "Dune", sans-serif;
+--font-porschev: "Porschev", sans-serif;
+--font-aston: "Aston", sans-serif;
 }
 
 body {
@@ -210,4 +234,14 @@ body {
   .animated-border::before {
     animation: none;
   }
+}
+.noise::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.05; /* atur kekuatan noise */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}.motion {
+  backdrop-filter: url(#motion-blur);
 }

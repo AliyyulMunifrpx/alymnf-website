@@ -1,60 +1,141 @@
 "use client";
 
 import { useState } from "react";
-import { FaInstagram, FaWhatsapp } from "react-icons/fa";
-import { information } from "../data/information.js";
 import Link from "next/link.js";
-import { MdMail } from "react-icons/md";
-import { IoLocationSharp, IoCheckmarkCircle } from "react-icons/io5";
+import { information } from "../data/information.js";
 import Button3 from "./button-3.jsx";
-import ButtonSubmit from "./button-submit.jsx";
-import RubberWrapper from "./rubber-wrapper.jsx";
+import KartuMelayang from "./kartu-melayang.jsx";
+
+const FOTO_CONTACT = Array.from(
+  { length: 10 },
+  (_, i) => `/assets/contact/${i + 1}.webp`,
+);
+// grid putus-putus + tanda plus, sama kayak About
+const KOLOM = 4;
+const BARIS = 6;
+const persen = (n) =>
+  Array.from({ length: n + 1 }, (_, i) => `${(i / n) * 100}%`);
+
+function LatarGrid() {
+  const x = persen(KOLOM);
+  const y = persen(BARIS);
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-6 md:inset-9"
+    >
+      {x.map((left) => (
+        <span
+          key={left}
+          className="absolute inset-y-0 border-l border-dashed border-primary/20"
+          style={{ left }}
+        />
+      ))}
+      {y.map((top) => (
+        <span
+          key={top}
+          className="absolute inset-x-0 border-t border-dashed border-primary/20"
+          style={{ top }}
+        />
+      ))}
+      {x.map((left) =>
+        y.map((top) => (
+          <span
+            key={`${left}-${top}`}
+            className="absolute size-3 -translate-x-1/2 -translate-y-1/2"
+            style={{ left, top }}
+          >
+            <span className="absolute left-0 top-1/2 h-px w-full bg-primary/60" />
+            <span className="absolute left-1/2 top-0 h-full w-px bg-primary/60" />
+          </span>
+        )),
+      )}
+    </div>
+  );
+}
+
+const KOSONG = {
+  name: "",
+  email: "",
+  country: "",
+  phone: "",
+  projectType: "",
+  pages: "",
+  budget: "",
+  preferredResponse: "",
+  message: "",
+};
+
+// [name, label, type, placeholder, wajib]
+const ISIAN = [
+  ["name", "Name", "text", "John Doe", true],
+  ["email", "Email", "email", "john@example.com", true],
+  ["country", "Country", "text", "Indonesia", true],
+  ["phone", "Phone", "tel", "+62 8xx xxxx xxxx", false],
+];
+
+const sama = (daftar) => daftar.map((v) => [v, v]);
+
+// [name, label, pilihan [value, tulisan], wajib]
+const PILIHAN = [
+  [
+    "projectType",
+    "Project type",
+    sama(["Landing Page", "Business Website", "Custom Web Application"]),
+    false,
+  ],
+  [
+    "pages",
+    "Number of pages",
+    sama(["1 – 3", "4 – 6", "7 – 10", "10+", "Not sure yet"]),
+    false,
+  ],
+  [
+    "budget",
+    "Budget range",
+    [
+      ["199 - 499", "$199 – $499"],
+      ["500 - 750", "$500 – $750"],
+      ["750 ke atas", "Above $750"],
+    ],
+    true,
+  ],
+  [
+    "preferredResponse",
+    "Preferred response",
+    sama(["Email", "WhatsApp"]),
+    true,
+  ],
+];
+
+const GARIS =
+  "w-full rounded-none border-b border-primary/25 bg-transparent py-2 text-base text-primary placeholder:text-primary/30 transition-colors focus:border-primary focus:outline-none";
 
 export default function ContactSection() {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    country: "",
-    phone: "",
-    projectType: "",
-    pages: "",
-    budget: "",
-    preferredResponse: "",
-    message: "",
-  });
-
+  const [formData, setFormData] = useState(KOSONG);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  const contactList = [
-    {
-      name: "Whatsapp",
-      value: information.whatsapp,
-      href: `https://wa.me/${information.whatsapp.replace(/[^0-9]/g, "")}`,
-      icon: <FaWhatsapp className="text-xl" />,
-    },
-    {
-      name: "Email",
-      value: information.email,
-      href: `mailto:${information.email}`,
-      icon: <MdMail className="text-xl" />,
-    },
-    {
-      name: "Instagram",
-      value: information.instagram,
-      href: `https://instagram.com/${information.instagram.replace("@", "")}`,
-      icon: <FaInstagram className="text-xl" />,
-    },
+  const kontak = [
+    [
+      "WhatsApp",
+      information.whatsapp,
+      `https://wa.me/${information.whatsapp.replace(/[^0-9]/g, "")}`,
+    ],
+    ["Email", information.email, `mailto:${information.email}`],
+    [
+      "Instagram",
+      information.instagram,
+      `https://instagram.com/${information.instagram.replace("@", "")}`,
+    ],
   ];
 
-  const handleChange = (e) => {
+  const handleChange = (e) =>
     setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
-
     try {
       const response = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
@@ -69,25 +150,14 @@ export default function ContactSection() {
           ...formData,
         }),
       });
-
       const result = await response.json();
       if (result.success) {
         setIsModalOpen(true);
-        setFormData({
-          name: "",
-          email: "",
-          country: "",
-          phone: "",
-          projectType: "",
-          pages: "",
-          budget: "",
-          preferredResponse: "",
-          message: "",
-        });
+        setFormData(KOSONG);
       } else {
         alert("Something went wrong. Please try again.");
       }
-    } catch (error) {
+    } catch {
       alert("Error sending message. Check your connection.");
     } finally {
       setIsSubmitting(false);
@@ -95,329 +165,122 @@ export default function ContactSection() {
   };
 
   return (
-    <div className="relative min-h-[100dvh] w-full grid grid-cols-1 grid-rows-1 px-4 lg:px-8 xl:px-56 font-poppins">
-      {/* MODAL SUCCESS POP-UP */}
-      {isModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-primary/20 backdrop-blur-md px-4">
-          <div className="w-full max-w-md p-8 rounded-2xl bg-primary border border-second3/20 shadow-2xl flex flex-col items-center text-center gap-6">
-            <div className="w-16 h-16 rounded-full border border-second3/20 flex items-center justify-center text-second3 text-3xl">
-              <IoCheckmarkCircle />
-            </div>
-            <div className="flex flex-col gap-2">
-              <h3 className="text-2xl font-bold text-second3">Message Sent!</h3>
-              <p className="text-sm text-second3/70 font-light leading-relaxed">
-                Thank you for reaching out. I have received your project details
-                and will get back to you soon.
-              </p>
-            </div>
+    <section
+      id="contact"
+      className="relative min-h-dvh w-full overflow-hidden font-poppins font-light text-primary"
+    >
+      <LatarGrid />
+      <div className="relative z-10 mx-auto flex max-w-2xl flex-col items-center gap-10 p-8 backdrop-blur-sm">
+        {" "}
+        <h2 className="text-center text-4xl">
+          Let&apos;s <span className="font-aston">Connect</span>
+        </h2>
+        <p className="text-center text-lg md:text-2xl">
+          Let me know how I can help bring your idea to life.
+        </p>
+        <form
+          onSubmit={handleSubmit}
+          className="grid w-full grid-cols-1 gap-x-8 gap-y-6 md:grid-cols-2"
+        >
+          {ISIAN.map(([name, label, type, placeholder, wajib]) => (
+            <label key={name} className="flex flex-col text-sm">
+              {label}
+              {wajib && " *"}
+              <input
+                type={type}
+                name={name}
+                required={wajib}
+                placeholder={placeholder}
+                value={formData[name]}
+                onChange={handleChange}
+                className={GARIS}
+              />
+            </label>
+          ))}
+          {PILIHAN.map(([name, label, opsi, wajib]) => (
+            <label key={name} className="flex flex-col text-sm">
+              {label}
+              {wajib && " *"}
+              <select
+                name={name}
+                required={wajib}
+                value={formData[name]}
+                onChange={handleChange}
+                className={`${GARIS} cursor-pointer`}
+              >
+                <option value="" disabled>
+                  Select...
+                </option>
+                {opsi.map(([value, teks]) => (
+                  <option key={value} value={value}>
+                    {teks}
+                  </option>
+                ))}
+              </select>
+            </label>
+          ))}
+          <label className="flex flex-col text-sm md:col-span-2">
+            What do you need help with?
+            <textarea
+              name="message"
+              rows={3}
+              placeholder="Tell me a bit about your project goals..."
+              value={formData.message}
+              onChange={handleChange}
+              className={`${GARIS} resize-none`}
+            />
+          </label>
+          <div className="flex justify-center md:col-span-2">
+            <Button3
+              type="submit"
+              disabled={isSubmitting}
+              text={isSubmitting ? "Sending..." : "Send Message"}
+              className="text-primary"
+            />
+          </div>
+        </form>
+        <ul className="flex w-full flex-col items-center gap-3 border-t border-primary/20 pt-8 text-sm md:flex-row md:justify-between">
+          {kontak.map(([nama, nilai, href]) => (
+            <li key={nama}>
+              <Link
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${nama}: ${nilai}`}
+                className="underline-offset-4 hover:underline"
+              >
+                {nilai}
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <p className="text-sm text-primary/60">
+          {information.country} · Working globally
+        </p>
+      </div>
 
-            {/* Tombol Modal Pake ButtonSubmit */}
-            <ButtonSubmit
-              type="button"
+      {isModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-primary/30 px-4 backdrop-blur-sm">
+          <div
+            role="dialog"
+            aria-modal="true"
+            className="flex w-full max-w-md flex-col items-center gap-5 border border-primary/20 bg-second3 p-8 text-center"
+          >
+            <h3 className="text-3xl">
+              Message <span className="font-aston">Sent</span>
+            </h3>
+            <p className="text-sm">
+              Thank you for reaching out. I have received your project details
+              and will get back to you soon.
+            </p>
+            <Button3
               text="Got it, thanks!"
               onClick={() => setIsModalOpen(false)}
+              className="text-primary"
             />
           </div>
         </div>
       )}
-      {/* JUDUL SECTION */}
-      <div className="row-start-1 row-end-2 col-start-1 z-5 col-end-2 w-full h-full flex flex-col relative">
-        <h2 className="text-4xl lg:text-9xl text-center font-semibold text-second3 pt-40">
-          Let&apos;s Connect{" "}
-        </h2>
-        {/* KONTEN UTAMA (FORM + INFO KANAN) */}
-        <div className="relative row-start-1 row-end-2 col-start-1 z-10 col-end-2 flex flex-col md:flex-row mt-8 lg:-mt-8  gap-8">
-          {/* --- KOTAK KIRI: FORM START YOUR PROJECT --- */}
-          <div className="h-full w-full border-[1px] border-second3/20 backdrop-blur-sm bg-primary/20 rounded-xl p-8 flex flex-col gap-8">
-            <div>
-              <h3 className="text-3xl font-bold text-second3">
-                Start Your Project
-              </h3>
-              <p className="text-second3/70 text-sm mt-1 font-light">
-                Let us know how we can help bring your idea to life.
-              </p>
-            </div>
-
-            <form
-              onSubmit={handleSubmit}
-              className="flex flex-col gap-6 text-sm"
-            >
-              {/* Name & Email */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="flex flex-col gap-2">
-                  <label className="text-second3 font-medium">Name *</label>
-                  <input
-                    type="text"
-                    name="name"
-                    required
-                    placeholder="John Doe"
-                    value={formData.name}
-                    onChange={handleChange}
-                    className="bg-primary border border-second3/20 rounded-lg p-3 text-second3 placeholder:text-second3/30 focus:outline-none focus:border-second3 transition-colors"
-                  />
-                </div>
-                <div className="flex flex-col gap-2">
-                  <label className="text-second3 font-medium">Email *</label>
-                  <input
-                    type="email"
-                    name="email"
-                    required
-                    placeholder="john@example.com"
-                    value={formData.email}
-                    onChange={handleChange}
-                    className="bg-primary border border-second3/20 rounded-lg p-3 text-second3 placeholder:text-second3/30 focus:outline-none focus:border-second3 transition-colors"
-                  />
-                </div>
-              </div>
-
-              {/* Country & Phone */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="flex flex-col gap-2">
-                  <label className="text-second3 font-medium">Country *</label>
-                  <input
-                    type="text"
-                    name="country"
-                    required
-                    placeholder="Indonesia"
-                    value={formData.country}
-                    onChange={handleChange}
-                    className="bg-primary border border-second3/20 rounded-lg p-3 text-second3 placeholder:text-second3/30 focus:outline-none focus:border-second3 transition-colors"
-                  />
-                </div>
-                <div className="flex flex-col gap-2">
-                  <label className="text-second3 font-medium">Phone</label>
-                  <input
-                    type="tel"
-                    name="phone"
-                    placeholder="+62 8xx xxxx xxxx"
-                    value={formData.phone}
-                    onChange={handleChange}
-                    className="bg-primary border border-second3/20 rounded-lg p-3 text-second3 placeholder:text-second3/30 focus:outline-none focus:border-second3 transition-colors"
-                  />
-                </div>
-              </div>
-
-              {/* Project Type & Number of Pages */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="flex flex-col gap-2">
-                  <label className="text-second3 font-medium">
-                    Project Type
-                  </label>
-                  <select
-                    name="projectType"
-                    value={formData.projectType}
-                    onChange={handleChange}
-                    className="bg-primary border border-second3/20 rounded-lg p-3 text-second3 focus:outline-none focus:border-second3 transition-colors cursor-pointer"
-                  >
-                    <option
-                      value=""
-                      disabled
-                      className="bg-primary text-second3"
-                    >
-                      Select...
-                    </option>
-                    <option
-                      value="Landing Page"
-                      className="bg-primary text-second3"
-                    >
-                      Landing Page
-                    </option>
-                    <option
-                      value="Business Website"
-                      className="bg-primary text-second3"
-                    >
-                      Business Website
-                    </option>
-                    <option
-                      value="Custom Web Application"
-                      className="bg-primary text-second3"
-                    >
-                      Custom Web Application
-                    </option>
-                  </select>
-                </div>
-
-                <div className="flex flex-col gap-2">
-                  <label className="text-second3 font-medium">
-                    Number of pages
-                  </label>
-                  <select
-                    name="pages"
-                    value={formData.pages}
-                    onChange={handleChange}
-                    className="bg-primary border border-second3/20 rounded-lg p-3 text-second3 focus:outline-none focus:border-second3 transition-colors cursor-pointer"
-                  >
-                    <option
-                      value=""
-                      disabled
-                      className="bg-primary text-second3"
-                    >
-                      Select...
-                    </option>
-                    <option value="1 – 3" className="bg-primary text-second3">
-                      1 – 3
-                    </option>
-                    <option value="4 – 6" className="bg-primary text-second3">
-                      4 – 6
-                    </option>
-                    <option value="7 – 10" className="bg-primary text-second3">
-                      7 – 10
-                    </option>
-                    <option value="10+" className="bg-primary text-second3">
-                      10+
-                    </option>
-                    <option
-                      value="Not sure yet"
-                      className="bg-primary text-second3"
-                    >
-                      Not sure yet
-                    </option>
-                  </select>
-                </div>
-              </div>
-
-              {/* Budget Range & Preferred Response Method */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="flex flex-col gap-2">
-                  <label className="text-second3 font-medium">
-                    Budget range *
-                  </label>
-                  <select
-                    name="budget"
-                    required
-                    value={formData.budget}
-                    onChange={handleChange}
-                    className="bg-primary border border-second3/20 rounded-lg p-3 text-second3 focus:outline-none focus:border-second3 transition-colors cursor-pointer"
-                  >
-                    <option
-                      value=""
-                      disabled
-                      className="bg-primary text-second3"
-                    >
-                      Select budget range...
-                    </option>
-                    <option
-                      value="199 - 499"
-                      className="bg-primary text-second3"
-                    >
-                      $199 – $499
-                    </option>
-                    <option
-                      value="500 - 750"
-                      className="bg-primary text-second3"
-                    >
-                      $500 – $750
-                    </option>
-                    <option
-                      value="750 ke atas"
-                      className="bg-primary text-second3"
-                    >
-                      Above $750
-                    </option>
-                  </select>
-                </div>
-
-                <div className="flex flex-col gap-2">
-                  <label className="text-second3 font-medium">
-                    Preferred Response Method *
-                  </label>
-                  <select
-                    name="preferredResponse"
-                    required
-                    value={formData.preferredResponse}
-                    onChange={handleChange}
-                    className="bg-primary border border-second3/20 rounded-lg p-3 text-second3 focus:outline-none focus:border-second3 transition-colors cursor-pointer"
-                  >
-                    <option
-                      value=""
-                      disabled
-                      className="bg-primary text-second3"
-                    >
-                      Select method...
-                    </option>
-                    <option value="Email" className="bg-primary text-second3">
-                      Email
-                    </option>
-                    <option
-                      value="WhatsApp"
-                      className="bg-primary text-second3"
-                    >
-                      WhatsApp
-                    </option>
-                  </select>
-                </div>
-              </div>
-
-              {/* What do you need help with? (Message) */}
-              <div className="flex flex-col gap-2">
-                <label className="text-second3 font-medium">
-                  What do you need help with?
-                </label>
-                <textarea
-                  name="message"
-                  rows="4"
-                  placeholder="Tell me a bit about your project goals..."
-                  value={formData.message}
-                  onChange={handleChange}
-                  className="bg-primary border border-second3/20 rounded-lg p-3 text-second3 placeholder:text-second3/30 focus:outline-none focus:border-second3 transition-colors resize-none"
-                ></textarea>
-              </div>
-
-              {/* Submit Button */}
-              <span className="w-full flex justify-center">
-                <ButtonSubmit
-                  text={isSubmitting ? "Sending..." : "Send Message"}
-                  isSubmitting={isSubmitting}
-                />
-              </span>
-            </form>
-          </div>
-
-          {/* --- KOTAK KANAN: STICKY INFO KONTAK & LOKASI --- */}
-          <div className="top-32 h-fit sticky md:w-72 border-[1px] border-second3/20 backdrop-blur-sm bg-primary/20 rounded-xl font-poppins flex flex-col p-6 gap-6 shrink-0 text-second3">
-            <p className="font-medium border-b border-second3/20 pb-3">
-              Direct Connect
-            </p>
-
-            {contactList.map((item, i) => (
-              <div key={i} className="flex gap-3 items-center">
-                <span className="text-second3">{item.icon}</span>
-                <Link
-                  href={item.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-sm text-second3/70 hover:text-second3 transition-colors duration-300"
-                >
-                  {item.value}
-                </Link>
-              </div>
-            ))}
-
-            <div className="flex gap-3 items-center border-t border-second3/20 pt-4 mt-2">
-              <IoLocationSharp className="text-xl text-second3" />
-              <span className="text-sm text-second3/70">
-                {information.country} - Working globally
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* BACKGROUND VIDEO */}
-      <div className="absolute inset-0 w-full h-full mt-96 lg:mt-64 z-0 pointer-events-none flex">
-        <div className="h-[100%] w-[100%] relative flex mt-96 mx-auto opacity-50 justify-center items-center overflow-hidden">
-          <video
-            autoPlay
-            loop
-            muted
-            playsInline
-            preload="metadata"
-            className="w-full h-full object-contain pointer-events-none grayscale"
-          >
-            <source src="/assets/contact/globe.webm" type="video/webm" />
-          </video>
-        </div>
-      </div>
-    </div>
+    </section>
   );
 }

@@ -9,8 +9,7 @@ export default function Footer() {
     { name: "Home", href: "/" },
     { name: "Services", href: "#services" },
     { name: "Selected Work", href: "#selected-work" },
-    { name: "About Me", href: "#about-me" },
-    { name: "Pricing", href: "#pricing" },
+    { name: "About Me", href: "#about" },
     { name: "Contact", href: "#contact" },
   ];
 
@@ -38,7 +37,7 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="w-full backdrop-blur-sm bg-primary/50 mt-40 font-poppins font-light">
+    <footer className="w-full backdrop-blur-sm mt-40 font-poppins font-light mix-blend-difference">
       {/* 
         ====================================================
         VERSION MOBILE & TABLET (Tampil di layar < 1024px)
@@ -67,7 +66,7 @@ export default function Footer() {
                 key={i}
                 href={item.href}
                 onClick={(e) => handleSmoothScroll(e, item.href)}
-                className="group flex items-center justify-between text-second3/80 hover:text-second3 transition-all duration-300 py-1"
+                className="group flex items-center justify-between text-second3 hover:text-second3 transition-all duration-300 py-1"
               >
                 <span className="transition-transform duration-300 group-hover:translate-x-1">
                   {item.name}
@@ -88,7 +87,7 @@ export default function Footer() {
                 href={item.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center justify-between text-second3/80 hover:text-second3 transition-all duration-300 py-1"
+                className="group flex items-center justify-between text-second3 hover:text-second3 transition-all duration-300 py-1"
               >
                 <span className="transition-transform duration-300 group-hover:translate-x-1 truncate pr-2">
                   <span className="font-normal text-second3/90">
@@ -155,7 +154,7 @@ export default function Footer() {
                   console.log("LINK DIKLIK:", item.href);
                   handleSmoothScroll(e, item.href);
                 }}
-                className="group flex items-center gap-2 text-second3/80 hover:text-second3 transition-all duration-300"
+                className="group flex items-center gap-2 text-second3 hover:text-second3 transition-all duration-300"
               >
                 <span className="inline-block transition-transform duration-300 group-hover:translate-x-1">
                   {item.name}
@@ -175,7 +174,7 @@ export default function Footer() {
                 href={item.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center gap-2 text-second3/80 hover:text-second3 transition-all duration-300"
+                className="group flex items-center gap-2 text-second3 hover:text-second3 transition-all duration-300"
               >
                 <span className="inline-block transition-transform duration-300 group-hover:translate-x-1">
                   <span className="font-normal text-second3/90">

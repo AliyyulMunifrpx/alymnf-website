@@ -4,6 +4,8 @@ import "./globals.css";
 import Navbar from "../../components/navbar.jsx";
 import SmoothScroll from "../../components/smooth-scroll.jsx";
 import Footer from "../../components/footer.jsx";
+import MotionBlur from "../../components/motion-blur.jsx";
+import DesktopOnly from "./../../components/desktop-only";
 
 // Import Space Grotesk sebagai font default
 const spaceGrotesk = Space_Grotesk({
@@ -49,12 +51,14 @@ export default function RootLayout({ children }) {
       `}
     >
       <body className="min-h-full flex flex-col bg-primary text-white">
-        <Navbar></Navbar>
-        {/* 'overflow-x-hidden' is set on main to prevent horizontal overflow without breaking window scroll */}
-        <main className="flex-1  z-0">
-          <SmoothScroll>{children}</SmoothScroll>
-        </main>
-        <Footer></Footer>
+        {" "}
+        <DesktopOnly>
+          <MotionBlur /> <Navbar></Navbar>
+          {/* 'overflow-x-hidden' is set on main to prevent horizontal overflow without breaking window scroll */}
+          <main className="flex-1  z-0">
+            <SmoothScroll>{children}</SmoothScroll>
+          </main>
+        </DesktopOnly>
       </body>
     </html>
   );

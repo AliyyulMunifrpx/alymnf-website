@@ -1,95 +1,26 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useState } from "react";
 import Image from "next/image.js";
 import Link from "next/link.js";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
 import Button3 from "./button-3.jsx";
 import { handleSmoothScroll } from "../utils/scroll-to.js";
 import { createPortal } from "react-dom";
 
-gsap.registerPlugin(ScrollTrigger);
-
 export default function Navbar() {
-  const navRef = useRef(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const menu = [
     { name: "Services", href: "#services" },
     { name: "Selected Work", href: "#selected-work" },
-    { name: "About Me", href: "#about-me" },
-    { name: "Pricing", href: "#pricing" },
+    { name: "About Me", href: "#about" },
   ];
 
   const handleNavigation = (e, href) => {
     setMenuOpen(false);
     handleSmoothScroll(e, href);
   };
-
-  useGSAP(() => {
-    const mm = gsap.matchMedia();
-
-    // Animasi navbar panjang hanya untuk desktop.
-    mm.add("(min-width: 1024px)", () => {
-      const nav = navRef.current;
-      const trigger = ScrollTrigger.create({
-        trigger: document.body,
-        start: `${window.innerHeight * 3 + 800}px top`,
-
-        onEnter: () => {
-          gsap.to(nav, {
-            width: "75%",
-            y: 12,
-            borderRadius: "15px",
-            duration: 0.4,
-            ease: "power2.out",
-          });
-
-          nav.classList.add(
-            "border",
-            "border-white/15",
-            "backdrop-blur-md",
-            "lg:bg-primary/50",
-          );
-          // FIX: harus pakai prefix lg:, sesuai class di className awal
-          nav.classList.remove("lg:mix-blend-difference", "lg:bg-primary/0");
-        },
-
-        onLeaveBack: () => {
-          gsap.to(nav, {
-            width: "100%",
-            y: 0,
-            borderRadius: "0px",
-            duration: 0.4,
-            ease: "power2.out",
-            onComplete: () => {
-              // FIX: pakai prefix lg: biar nggak aktif di mobile
-              nav.classList.add("lg:mix-blend-difference");
-            },
-          });
-
-          nav.classList.remove(
-            "border",
-            "border-white/15",
-            "backdrop-blur-md",
-            "lg:bg-primary/50",
-          );
-          nav.classList.add("lg:bg-primary/0");
-        },
-      });
-
-      return () => trigger.kill();
-    });
-
-    return () => mm.revert();
-  }, []);
-
   return (
-    <div
-      ref={navRef}
-      className="fixed top-0 left-0  lg:mix-blend-difference  right-0 z-50 mx-auto flex h-16 w-full  bg-second3 lg:bg-primary/0 items-center border-b border-primary lg:border-none justify-between px-4 font-extralight font-poppins text-sm text-second3 lg:px-8"
-    >
+    <div className="fixed top-0 left-0  lg:mix-blend-difference  right-0 z-50 mx-auto flex h-16 w-full  bg-second3 lg:bg-primary/0 items-center border-b border-primary lg:border-none justify-between px-4 font-extralight font-poppins text-sm text-second3 lg:px-8">
       {/* Logo */}
       <Link
         href="/"

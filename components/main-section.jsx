@@ -33,10 +33,10 @@ export default function MainSection() {
         </motion.h2>
       </div>
       <div className="row-start-1 row-end-2 col-start-1 col-end-2 lg:col-end-4 flex z-20 mix-blend-difference justify-between items-center p-8 w-full gap-16 ">
-        <h1 className="text-3xl lg:text-6xl text-second3 text-start  font-bold">
+        <h2 className="text-3xl lg:text-6xl text-second3 text-start  font-bold">
           Websites built <br />
           for your business.
-        </h1>
+        </h2>
         <div className="hidden md:flex gap-8 items-center">
           {" "}
           <Button1 href="#contact" text="discuss your project"></Button1>
@@ -44,9 +44,9 @@ export default function MainSection() {
         </div>
       </div>
       <div className="row-start-3 row-end-4 col-start-1 col-end-2 md:hidden z-20 flex my-auto gap-4 mx-auto mix-blend-difference">
-          {" "}
-          <Button1 href="#contact" text="discuss your project"></Button1>
-          <Button2 href="#selected-work" text="view my work"></Button2>
+        {" "}
+        <Button1 href="#contact" text="discuss your project"></Button1>
+        <Button2 href="#selected-work" text="view my work"></Button2>
       </div>
     </div>
   );
