@@ -85,14 +85,14 @@ export default function DesktopOnly({ children }) {
         <div className="relative flex h-full items-center justify-center px-8 mix-blend-difference">
           <div className="flex max-w-sm flex-col items-center gap-5 text-center text-second3">
             <h1 className="text-4xl font-extralight leading-tight">
-              Dalam <span className="font-aston text-5xl">Pengembangan</span>
+              In <span className="font-aston text-5xl">Development</span>
             </h1>
             <p className="text-sm font-extralight leading-relaxed">
-              Website keren ini belum mendukung HP dan tablet. Silakan buka
-              lewat laptop atau komputer ya, makasih.
+              This website isn’t available on phones or tablets yet. Please open
+              it on a laptop or desktop computer. Thank you!
             </p>
             <Button3
-              text={disalin ? "Link Tersalin" : "Salin Link"}
+              text={disalin ? "Link Copied" : "Copy Link"}
               onClick={salin}
               className="text-second3"
             />
