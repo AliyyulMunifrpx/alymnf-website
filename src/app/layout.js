@@ -3,26 +3,23 @@ import localFont from "next/font/local";
 import "./globals.css";
 import Navbar from "../../components/navbar.jsx";
 import SmoothScroll from "../../components/smooth-scroll.jsx";
-import Footer from "../../components/footer.jsx";
 import MotionBlur from "../../components/motion-blur.jsx";
-import DesktopOnly from "./../../components/desktop-only";
+import DesktopOnly from "../../components/desktop-only";
 import KursorAir from "../../components/kursor-air.jsx";
+import { site } from "./site.js";
 
-// Import Space Grotesk sebagai font default
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700"],
 });
 
-// Import Poppins
 const poppins = Poppins({
   variable: "--font-poppins",
   subsets: ["latin"],
   weight: ["200", "400", "600"],
 });
 
-// Import CMU Serif lokal
 const cmuSerif = localFont({
   src: [
     {
@@ -39,25 +36,61 @@ const cmuSerif = localFont({
   variable: "--font-cmu-serif",
 });
 
+export const metadata = {
+  metadataBase: new URL(site.url),
+  title: { default: site.title, template: `%s | ${site.name}` },
+  description: site.description,
+  authors: [{ name: site.name, url: site.url }],
+  creator: site.name,
+  openGraph: {
+    type: "website",
+    locale: "id_ID",
+    siteName: site.name,
+    title: site.title,
+    description: site.description,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: site.title,
+    description: site.description,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large" },
+  },
+  verification: { google: site.googleVerification || undefined },
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.name,
+  url: site.url,
+  jobTitle: "Frontend Developer",
+  description: site.description,
+  knowsAbout: ["Frontend Development", "Web Animation", "Next.js", "React"],
+  sameAs: site.socials,
+};
+
 export default function RootLayout({ children }) {
   return (
     <html
-      lang="en"
-      className={`
-        ${spaceGrotesk.variable}
-        ${poppins.variable}
-        ${cmuSerif.variable}
-        h-full
-        antialiased
-      `}
+      lang="en" // ganti "id" kalau isi web lo bahasa Indonesia
+      className={`${spaceGrotesk.variable} ${poppins.variable} ${cmuSerif.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-primary text-white">
-        {" "}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+          }}
+        />
         <DesktopOnly>
           <KursorAir />
-          <MotionBlur /> <Navbar></Navbar>
-          {/* 'overflow-x-hidden' is set on main to prevent horizontal overflow without breaking window scroll */}
-          <main className="flex-1  z-0">
+          <MotionBlur />
+          <Navbar />
+          <main className="flex-1 z-0">
             <SmoothScroll>{children}</SmoothScroll>
           </main>
         </DesktopOnly>
