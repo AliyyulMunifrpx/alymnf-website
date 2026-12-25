@@ -426,7 +426,7 @@ export default function ServicesSection() {
             aria-hidden="true"
             className="absolute inset-0 h-full w-full"
           />
-          <h2 className="pointer-events-none absolute left-15 bottom-15 grid place-items-center text-6xl md:text-[4prem] text-second3 font-aston mix-blend-difference">
+          <h2 className="pointer-events-none absolute bottom-48 left-6 md:left-15 md:bottom-15 grid place-items-center text-4xl md:text-6xl md:text-[4prem] text-second3 font-aston mix-blend-difference">
             <span className="col-start-1 row-start-1 transition-opacity duration-500 group-data-[app=true]:opacity-0 mr-auto">
               Website
             </span>

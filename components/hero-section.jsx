@@ -36,7 +36,7 @@ const INTRO = {
   judul: 2.3, // scramble
 };
 
-// posisi 6 kotak putih di grid 6x5
+// posisi kotak putih di grid 6x5 (desktop)
 const KOTAK_PUTIH = [
   { baris: 1, kolom: 2 },
   { baris: 1, kolom: 3 },
@@ -46,6 +46,13 @@ const KOTAK_PUTIH = [
   { baris: 2, kolom: 4 },
   { baris: 3, kolom: 6 },
   { baris: 4, kolom: 1 },
+];
+
+// posisi di HP, cuma 4 kotak yang tampil
+const KOTAK_HP = [
+  "col-start-2 row-start-1",
+  "col-start-4 row-start-3",
+  "col-start-1 row-start-4",
 ];
 
 const CSS_INTRO = `
@@ -162,16 +169,16 @@ export default function HeroSection() {
       {/* 1. paling belakang */}
       <div
         data-blur="bg"
-        className="absolute -inset-10 grid grid-cols-6 grid-rows-5 z-0"
+        className="absolute -inset-10 grid grid-cols-4 grid-rows-6 md:grid-cols-6 md:grid-rows-5 z-0"
         style={lapis(BELAKANG)}
       >
         {KOTAK_PUTIH.map((k, i) => (
           <div
             key={i}
-            className="intro-kotak bg-second3"
+            className={`intro-kotak bg-second3 md:[grid-row-start:var(--r)] md:[grid-column-start:var(--c)] ${KOTAK_HP[i] ?? "max-md:hidden"}`}
             style={{
-              gridRowStart: k.baris,
-              gridColumnStart: k.kolom,
+              "--r": k.baris,
+              "--c": k.kolom,
               animationDelay: `${INTRO.putih.mulai + i * INTRO.putih.jeda}s`,
             }}
           />
@@ -185,7 +192,7 @@ export default function HeroSection() {
       >
         {/* dibungkus lagi biar animasi ga nabrak transform parallax */}
         <div
-          className="intro-naik absolute inset-0"
+          className="intro-naik absolute inset-0 max-md:origin-bottom max-md:scale-125"
           style={{ animationDelay: `${INTRO.foto}s` }}
         >
           <Image
@@ -221,12 +228,14 @@ export default function HeroSection() {
                     width: `${UKURAN_MATA / (rasio || 1)}%`,
                   }}
                 >
+                  {/* putih mata: di belakang foto, cuma keliatan lewat lubang mata */}
+                  <span className="absolute left-1/2 top-1/2 h-[180%] w-[260%] -translate-x-1/2 -translate-y-1/2 bg-white" />
                   <Image
                     alt=""
                     src="/assets/mata.webp"
                     width={15}
                     height={15}
-                    className="w-full h-auto"
+                    className="relative w-full h-auto"
                     style={gerakMata}
                   />
                 </div>
@@ -237,7 +246,7 @@ export default function HeroSection() {
       </div>
       {/* 3. blok blur */}
       <div
-        className="absolute -inset-8 z-20 grid grid-cols-4 grid-rows-4 pointer-events-none border-t border-l border-second3/0"
+        className="absolute -inset-8 z-20 grid grid-cols-4 grid-rows-4 pointer-events-none border-t border-l border-second3/10"
         style={lapis(BLOK)}
       >
         {Array.from({ length: 16 }, (_, i) => (
@@ -247,7 +256,7 @@ export default function HeroSection() {
               [1, 2, 5, 8, 11, 12, 14, 15].includes(i + 1)
                 ? "relative motion noise"
                 : ""
-            }`}
+            } ${[2, 5, 11, 12, 15].includes(i + 1) ? "max-md:invisible" : ""}`}
             style={{
               animationDelay: `${INTRO.depan.mulai + i * INTRO.depan.jeda}s`,
             }}
@@ -282,10 +291,22 @@ export default function HeroSection() {
           </div>
         ))}
       </div>
+      {/* teks khusus HP */}
+      <div className="absolute inset-0 z-30 pointer-events-none font-poppins font-light leading-none text-second3 mix-blend-difference md:hidden">
+        <p className="absolute left-6 top-24">
+          <span className="block">WHERE VISION</span>
+          BECOMES{" "}
+          <span className="font-aston text-4xl leading-[0.3]">Form</span>
+        </p>
+        <p className="absolute right-6 top-48">
+          WEBSITE{" "}
+          <span className="font-aston text-4xl leading-[0.6]">Developer</span>
+        </p>
+      </div>
       {/* 4. tulisan */}
       <h1
         data-blur="judul"
-        className="absolute inset-x-0 bottom-10 z-30 flex justify-center text-[6rem] font-aston mix-blend-difference text-second3"
+        className="absolute inset-x-0 bottom-10 z-30 flex justify-center text-[6rem] font-aston mix-blend-difference text-second3 max-md:bottom-6 max-md:text-[15vw]"
         style={lapis(TULISAN)}
       >
         <span

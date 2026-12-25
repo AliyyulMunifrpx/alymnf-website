@@ -7,6 +7,7 @@ import MotionBlur from "../../components/motion-blur.jsx";
 import DesktopOnly from "../../components/desktop-only";
 import KursorAir from "../../components/kursor-air.jsx";
 import { site } from "./site.js";
+import Sembunyikan from "../../components/sembunyikan.jsx";
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
@@ -86,14 +87,14 @@ export default function RootLayout({ children }) {
             __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
           }}
         />
-        <DesktopOnly>
-          <KursorAir />
-          <MotionBlur />
+        <KursorAir />
+        <MotionBlur />
+        <Sembunyikan>
           <Navbar />
-          <main className="flex-1 z-0">
-            <SmoothScroll>{children}</SmoothScroll>
-          </main>
-        </DesktopOnly>
+        </Sembunyikan>{" "}
+        <main className="flex-1 z-0">
+          <SmoothScroll>{children}</SmoothScroll>
+        </main>
       </body>
     </html>
   );

@@ -5,7 +5,7 @@ import { work } from "../data/work.js";
 
 // ===== ATUR DI SINI =====
 const TAMPAK = 1.5;
-const TAMPAK_HP = 1.5;
+const TAMPAK_HP = 0.7;
 const MAX_TINGGI = 0.55;
 const CELAH = 3; // derajat
 const KEDALAMAN = 0.5;
@@ -330,10 +330,10 @@ export default function SelectedWorkSection() {
       <canvas ref={canvasRef} className="absolute inset-0 w-full h-full" />
       <div
         ref={judulRef}
-        className="pointer-events-none absolute inset-x-0 bottom-30 flex justify-center"
+        className="pointer-events-none absolute inset-x-0 bottom-30 flex justify-center max-md:bottom-24"
       >
-        <h2 className="text-6xl font-poppins text-second3 font-light">
-          My <span className="font-aston text-8xl">Work</span>
+        <h2 className="text-6xl font-poppins text-second3 font-light max-md:text-4xl">
+          My <span className="font-aston text-8xl max-md:text-6xl">Work</span>
         </h2>
       </div>
     </section>
