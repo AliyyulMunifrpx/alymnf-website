@@ -93,7 +93,12 @@ export default function HeroSection() {
   const siap = rasio > 0 || gagal;
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // HP: parallax dimatiin biar enteng
+    if (
+      window.matchMedia("(prefers-reduced-motion: reduce), (max-width: 767px)")
+        .matches
+    )
+      return;
 
     const hero = heroRef.current;
     const target = { mx: 0, my: 0 };
@@ -228,7 +233,7 @@ export default function HeroSection() {
                     width: `${UKURAN_MATA / (rasio || 1)}%`,
                   }}
                 >
-                  {/* putih mata: di belakang foto, cuma keliatan lewat lubang mata */}
+                  {/* putih mata */}
                   <span className="absolute left-1/2 top-1/2 h-[180%] w-[260%] -translate-x-1/2 -translate-y-1/2 bg-white" />
                   <Image
                     alt=""
