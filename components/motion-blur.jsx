@@ -12,6 +12,8 @@ export default function MotionBlur() {
   const svgRef = useRef(null);
 
   useEffect(() => {
+    // HP: motion blur dimatiin biar enteng
+    if (window.matchMedia("(max-width: 767px)").matches) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const svg = svgRef.current;
