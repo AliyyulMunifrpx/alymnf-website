@@ -78,10 +78,19 @@ export default function KursorAir() {
     let frame = 0;
     let tampil = false;
 
-    const gambar = () => {
-      const geser = `translate3d(${posisi.x - RADIUS}px, ${posisi.y - RADIUS}px, 0)`;
-      lubang.style.transform = titik.style.transform = geser;
-    };
+   const gambar = () => {
+  const geser = `translate3d(${posisi.x - RADIUS}px, ${posisi.y - RADIUS}px, 0)`;
+  lubang.style.transform = titik.style.transform = geser;
+
+  // lensa dimatikan kalau lingkarannya menyentuh elemen bertanda
+  const kena = [...document.querySelectorAll("[data-tanpa-lensa]")].some((el) => {
+    const r = el.getBoundingClientRect();
+    const dx = posisi.x - Math.max(r.left, Math.min(posisi.x, r.right));
+    const dy = posisi.y - Math.max(r.top, Math.min(posisi.y, r.bottom));
+    return Math.hypot(dx, dy) < RADIUS;
+  });
+  lubang.style.opacity = kena ? 0 : 1;
+};
 
     const jalan = () => {
       posisi.x += (mouse.x - posisi.x) * LEMBUT;
@@ -98,8 +107,8 @@ export default function KursorAir() {
         tampil = true;
         posisi.x = mouse.x;
         posisi.y = mouse.y;
-        gambar();
-        lubang.style.opacity = titik.style.opacity = 1;
+gambar();
+titik.style.opacity = 1;
       }
       if (!frame) frame = requestAnimationFrame(jalan);
     };
