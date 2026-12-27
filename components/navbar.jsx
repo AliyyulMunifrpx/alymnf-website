@@ -20,7 +20,10 @@ export default function Navbar() {
     handleSmoothScroll(e, href);
   };
   return (
-    <div className="fixed top-0 left-0  lg:mix-blend-difference  right-0 z-50 mx-auto flex h-16 w-full  bg-second3 lg:bg-primary/0 items-center border-b border-primary lg:border-none justify-between px-4 font-extralight font-poppins text-sm text-second3 lg:px-8">
+    <div
+      data-tanpa-lensa
+      className="fixed top-0 left-0  lg:mix-blend-difference  right-0 z-50 mx-auto flex h-16 w-full  bg-second3 lg:bg-primary/0 items-center border-b border-primary lg:border-none justify-between px-4 font-extralight font-poppins text-sm text-second3 lg:px-8"
+    >
       {/* Logo */}
       <Link
         href="/"
