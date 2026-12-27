@@ -3,14 +3,11 @@
 import { useEffect, useRef } from "react";
 
 // ===== ATUR DI SINI =====
-const RADIUS = 150; // jangkauan distorsi (px)
+const RADIUS = 50; // jangkauan distorsi (px)
 const INTI = 16; // kehalusan di titik tengah (px)
-const MASSA = 38; // makin besar, makin kuat ketarik
+const MASSA = 28; // makin besar, makin kuat ketarik
 const PUTAR = 1.4; // pusaran (radian), 0 = ga muter
 const LEMBUT = 0.18; // 1 = nempel di mouse, kecil = makin berat
-const DIAM = 200; // diam selama ini (ms) baru efeknya hilang
-const MUNCUL = { kaku: 180, redam: 26 }; // muncul halus
-const HILANG = { kaku: 220, redam: 8 }; // hilang mantul, redam kecil = makin mantul
 
 const D = RADIUS * 2;
 
@@ -69,6 +66,7 @@ export default function KursorAir() {
     const titik = titikRef.current;
     const { url, skala } = petaLubang();
     petaRef.current.setAttribute("href", url);
+    distorsiRef.current.setAttribute("scale", skala);
 
     const gaya = document.createElement("style");
     gaya.textContent =
@@ -79,53 +77,40 @@ export default function KursorAir() {
     const posisi = { x: 0, y: 0 };
     let frame = 0;
     let tampil = false;
-    let kuat = 0; // 0 = ga ada distorsi, 1 = penuh
-    let laju = 0; // kecepatan perubahan kuat, ini yang bikin mantul
-    let terakhirGerak = 0;
-    let sebelum = 0;
 
-    const gambar = () => {
-      const geser = `translate3d(${posisi.x - RADIUS}px, ${posisi.y - RADIUS}px, 0)`;
-      lubang.style.transform = titik.style.transform = geser;
-      // nilai minus pas mantul = distorsinya kebalik sebentar
-      distorsiRef.current.setAttribute("scale", skala * kuat);
-    };
+   const gambar = () => {
+  const geser = `translate3d(${posisi.x - RADIUS}px, ${posisi.y - RADIUS}px, 0)`;
+  lubang.style.transform = titik.style.transform = geser;
 
-    const jalan = (waktu) => {
-      const dt = Math.min(Math.max((waktu - sebelum) / 1000, 0), 1 / 30);
-      sebelum = waktu;
+  // lensa dimatikan kalau lingkarannya menyentuh elemen bertanda
+  const kena = [...document.querySelectorAll("[data-tanpa-lensa]")].some((el) => {
+    const r = el.getBoundingClientRect();
+    const dx = posisi.x - Math.max(r.left, Math.min(posisi.x, r.right));
+    const dy = posisi.y - Math.max(r.top, Math.min(posisi.y, r.bottom));
+    return Math.hypot(dx, dy) < RADIUS;
+  });
+  lubang.style.opacity = kena ? 0 : 1;
+};
 
+    const jalan = () => {
       posisi.x += (mouse.x - posisi.x) * LEMBUT;
       posisi.y += (mouse.y - posisi.y) * LEMBUT;
-
-      // pegas menuju 1 (lagi gerak) atau 0 (udah diam)
-      const target = waktu - terakhirGerak < DIAM ? 1 : 0;
-      const pegas = target ? MUNCUL : HILANG;
-      laju += ((target - kuat) * pegas.kaku - laju * pegas.redam) * dt;
-      kuat += laju * dt;
-
-      const beres =
-        target === 0 && Math.abs(kuat) < 0.005 && Math.abs(laju) < 0.05;
-      if (beres) kuat = laju = 0;
       gambar();
-      frame = beres ? 0 : requestAnimationFrame(jalan);
+      const sisa = Math.hypot(mouse.x - posisi.x, mouse.y - posisi.y);
+      frame = sisa > 0.2 ? requestAnimationFrame(jalan) : 0;
     };
 
     const gerak = (e) => {
       mouse.x = e.clientX;
       mouse.y = e.clientY;
-      terakhirGerak = performance.now();
       if (!tampil) {
         tampil = true;
         posisi.x = mouse.x;
         posisi.y = mouse.y;
-        gambar();
-        lubang.style.opacity = titik.style.opacity = 1;
+gambar();
+titik.style.opacity = 1;
       }
-      if (!frame) {
-        sebelum = terakhirGerak;
-        frame = requestAnimationFrame(jalan);
-      }
+      if (!frame) frame = requestAnimationFrame(jalan);
     };
     const pergi = () => {
       tampil = false;
@@ -182,7 +167,7 @@ export default function KursorAir() {
       <div
         ref={titikRef}
         aria-hidden="true"
-        className="pointer-events-none fixed left-0 top-0 z-[10000] opacity-0 mix-blend-difference"
+        className="pointer-events-none fixed left-0 top-0 z-[9999] opacity-0 mix-blend-difference"
         style={{ width: D, height: D }}
       >
         <span className="absolute left-1/2 top-1/2 size-9 -translate-x-1/2 -translate-y-1/2 rounded-full border border-white" />
