@@ -87,12 +87,12 @@ export default function RootLayout({ children }) {
             __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
           }}
         />
-        <KursorAir />
         <MotionBlur />
         <Sembunyikan>
           <Navbar />
         </Sembunyikan>{" "}
-        <main className="flex-1 z-0">
+        <main className="flex-1">
+          {" "}
           <SmoothScroll>{children}</SmoothScroll>
         </main>
       </body>
